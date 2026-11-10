@@ -37,27 +37,29 @@ public class ReverseNodesInKGroup {
 
     public static ListNode reverseKGroup(ListNode head, int k) {
         ListNode curr = head;
+        // 1. Get size of LL
         int size = getLinkedListSize(head);
+        // 2. Iterate until size is greater than k
         while (size >= k) {
             int tempK = k;
-
-            while (tempK > 0) { // This creates reverse LL of size k
+            // 3. Reverse group of size k 
+            while (tempK > 0) { 
                 // Isolate curr node
                 ListNode currsNext = curr.next;
                 curr.next = null;
 
-                // addFirst
+                // addFirst: This action adds curr node as head thus reversing our LL
                 addFirstNode(curr);
 
                 // Move curr to next node
                 curr = currsNext;
                 tempK--;
             }
-            // Replace tHead and tTail with oHead and oTail
-            if (oHead == null && oTail == null) {
+            // 4. After reversing LL of k size, replace tHead and tTail pointers with oHead and oTail 
+            if (oHead == null && oTail == null) { // Initially for first iteration, we assign oHead to tHead and oTail to tTail
                 oHead = tHead;
                 oTail = tTail;
-            } else {
+            } else { // After 1st iteration, we join the the 2 LL by linking oTail to tHead
                 oTail.next = tHead;
                 oTail = tTail;
             }
@@ -65,7 +67,7 @@ public class ReverseNodesInKGroup {
             tTail = null;
             size = size - k;
         }
-        // Attaching rest of list, doesn't matter even if curr is null
+        // 5. If size of list is now less than k, we attach rest of list to oTail, doesn't matter even if curr is null
         oTail.next = curr;
         return oHead;
     }
@@ -79,6 +81,7 @@ public class ReverseNodesInKGroup {
         return elementCount;
     }
 
+    // Similar to addFirst method present in LL construction
     public static void addFirstNode(ListNode curr) {
         if (tHead == null) {
             tHead = curr;
